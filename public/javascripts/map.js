@@ -5,7 +5,18 @@ L.tileLayer('http://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 10
 }).addTo(map);
 
-L.marker([8.8743349,-79.8464046]).addTo(map); //Chorrera
-L.marker([9.0584609,-79.5643756]).addTo(map); //San Miguelito
-L.marker([9.0769668,-79.5084538]).addTo(map); //Belisario Frias
-L.marker([8.9755481,-79.5182008]).addTo(map); //Punta Paitilla
+//L.marker([8.8743349,-79.8464046]).addTo(map); //Chorrera
+//L.marker([9.0584609,-79.5643756]).addTo(map); //San Miguelito
+//L.marker([9.0769668,-79.5084538]).addTo(map); //Belisario Frias
+//L.marker([8.9755481,-79.5182008]).addTo(map); //Punta Paitilla
+
+$.ajax({
+    dataType: "json",
+    url: "api/bicicletas",
+    success: function(result) {
+        console.log(result);
+        result.bicicletas.forEach( function(bici) {
+            L.marker(bici.ubicacion, {title: bici.id}).addTo(map);
+        });
+    }
+})
